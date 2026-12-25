@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>key <-> tempo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="card">
+  <div class="card-head">
+    <h1 data-i18n="title">key &lt;-&gt; tempo (resampling)</h1>
+    <div class="lang-switch">
+      <button type="button" id="langEn" class="lang active">EN</button>
+      <button type="button" id="langRu" class="lang">RU</button>
+    </div>
+  </div>
+
+  <div class="info">
+    <p data-i18n="info1">This is a playback-speed (resampling) calculator: speeding up or slowing down a clip changes its pitch proportionally to tempo.</p>
+    <p data-i18n="info2">Pick the source key and tempo, then a target — either a key or a tempo. If the target is a key, choose direction (speed up or slow down).</p>
+    <p class="formula">y = x · 2^(Δs / 12)</p>
+  </div>
+
+  <div class="grid2">
+    <div class="field">
+      <label data-i18n="srcKey" data-i18n-title="srcKeyTitle">source key</label>
+      <div class="wheel-wrap">
+        <svg id="wheelSrcKey" class="wheel keywheel" width="200" height="200" viewBox="-115 -115 230 230"></svg>
+      </div>
+      <div class="key-readout"><span id="srcKeyVal">C</span></div>
+      <input id="key" type="text" placeholder="A, Amin, F#m, Bb" autocomplete="off" data-i18n-placeholder="srcKeyPh" data-i18n-title="srcKeyTitle">
+    </div>
+
+    <div class="field">
+      <label data-i18n="srcTempo" data-i18n-title="srcTempoTitle">source tempo (BPM)</label>
+      <div class="wheel-wrap">
+        <svg id="wheelSrcBpm" class="wheel" width="200" height="200" viewBox="-100 -100 200 200"></svg>
+      </div>
+      <div class="bpm-readout"><span id="srcBpmVal">120</span> <small>BPM</small></div>
+      <input id="tempo" type="text" placeholder="120" autocomplete="off" data-i18n-placeholder="srcTempoPh" data-i18n-title="srcTempoTitle">
+    </div>
+  </div>
+
+  <div class="grid2 target">
+    <div class="field" id="colKey">
+      <label data-i18n="dstKey" data-i18n-title="dstKeyTitle">target key</label>
+      <div class="wheel-wrap">
+        <svg id="wheelDstKey" class="wheel keywheel" width="200" height="200" viewBox="-115 -115 230 230"></svg>
+      </div>
+      <div class="key-readout"><span id="dstKeyVal">C</span></div>
+      <div class="row" id="dirWrap" style="display:none">
+        <button id="btnUp" type="button" data-i18n="speedUp" data-i18n-title="speedUpTitle">speed up</button>
+        <button id="btnDown" type="button" data-i18n="slowDown" data-i18n-title="slowDownTitle">slow down</button>
+      </div>
+    </div>
+
+    <div class="field" id="colTempo">
+      <label data-i18n="dstTempo" data-i18n-title="dstTempoTitle">target tempo (BPM)</label>
+      <div class="wheel-wrap">
+        <svg id="wheelDstBpm" class="wheel" width="200" height="200" viewBox="-100 -100 200 200"></svg>
+      </div>
+      <div class="bpm-readout"><span id="dstBpmVal">120</span> <small>BPM</small></div>
+    </div>
+  </div>
+
+  <button id="reset" type="button" class="reset" data-i18n="reset" data-i18n-title="resetTitle">reset</button>
+
+  <div id="result" class="result"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
