@@ -27,7 +27,9 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-Controls
+Or just visit https://b66bie.github.io/resample_calc/
+
+## Controls
 Wheels — drag to set key (chromatic circle) or BPM (40–240, step 1)
 
 Text inputs — type a key (A, Am, F#m, Bb, H, C#, …) or a BPM (120, 120.5, 120,5)
@@ -38,7 +40,7 @@ EN / RU — interface language switch
 
 Reset — back to defaults (C, 120 BPM)
 
-Notes
+## Notes
 Key parsing is case-insensitive and accepts minor/major/min/maj/m suffixes and enharmonic spellings (C# = Db, A# = Bb, German H = B)
 
 Cents are rounded to the nearest integer; ±100 cents is normalised to a semitone
@@ -47,8 +49,8 @@ Only equal temperament is assumed
 
 Resampling does not change major/minor mode — only the tonic
 
-Tech
+## Tech
 Vanilla HTML, CSS, JavaScript. No frameworks, no build tools.
 
-License
+## License
 MIT
